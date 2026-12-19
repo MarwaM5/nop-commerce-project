@@ -1,0 +1,44 @@
+@* 4.90 and 5.00: each footer menu (Content management → Menus, type Footer) becomes a link column. *@
+@model List<MenuModel>
+@using Nop.Web.Models.Menus
+@functions {
+    string Tx(string key, string fallback) { var text = T(key).Text; return string.Equals(text, key, StringComparison.OrdinalIgnoreCase) ? fallback : text; } // a missing key comes back as the key, lower-cased
+}
+
+<nav class="t-footer__cols" aria-label="@Tx("Plugins.Themes.Terrace.Store.FooterMenu", "Footer menu")">
+    @foreach (var menu in Model)
+    {
+        if (string.Equals(menu.Name, "Customer service", StringComparison.OrdinalIgnoreCase) ||
+            menu.Items.Any(item => string.Equals(item.Url, Url.Content("~/recentlyviewedproducts"), StringComparison.OrdinalIgnoreCase)))
+        {
+            <div class="t-footer__col @menu.CssClass">
+                <h2 class="t-footer__title" id="t-footer-collections">Collections</h2>
+                <ul aria-labelledby="t-footer-collections">
+                    <li><a href="@Url.Content("~/space-books")">Space Books</a></li>
+                    <li><a href="@Url.Content("~/stargazing-photography")">Stargazing &amp; Photography</a></li>
+                    <li><a href="@Url.Content("~/space-toys-model-kits")">Space Toys &amp; Model Kits</a></li>
+                    <li><a href="@Url.Content("~/space-d%C3%A9cor-gifts")">Space Décor &amp; Gifts</a></li>
+                </ul>
+            </div>
+            continue;
+        }
+        <div class="t-footer__col @menu.CssClass">
+            <h2 class="t-footer__title" id="t-footer-menu-@menu.Id">@menu.Name</h2>
+            <ul aria-labelledby="t-footer-menu-@menu.Id">
+                @foreach (var item in menu.Items.Where(item => !string.Equals(item.Url, Url.RouteUrl(NopRouteNames.General.SITEMAP), StringComparison.OrdinalIgnoreCase)))
+                {
+                    <li>
+                        @if (string.IsNullOrEmpty(item.Url))
+                        {
+                            <span>@item.Title</span>
+                        }
+                        else
+                        {
+                            <a href="@item.Url" class="@item.CssClass">@item.Title</a>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+</nav>

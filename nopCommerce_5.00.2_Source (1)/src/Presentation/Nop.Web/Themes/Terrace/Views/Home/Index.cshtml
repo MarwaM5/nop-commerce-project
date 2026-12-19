@@ -1,0 +1,44 @@
+@inject Nop.Services.Localization.ILocalizationService localizationService
+@{
+    Layout = "_ColumnsOne";
+
+    var store = await TerraceStoreContext.GetCurrentStoreAsync();
+    var homepageTitle = await localizationService.GetLocalizedAsync(store, s => s.HomepageTitle);
+    if (!string.IsNullOrEmpty(homepageTitle))
+    {
+        NopHtml.AddTitleParts(homepageTitle);
+    }
+    var homepageDescription = await localizationService.GetLocalizedAsync(store, s => s.HomepageDescription);
+    if (!string.IsNullOrEmpty(homepageDescription))
+    {
+        NopHtml.AddMetaDescriptionParts(homepageDescription);
+    }
+
+    NopHtml.AppendPageCssClassParts("html-home-page");
+    NopHtml.AppendPageCssClassParts("t-wide");
+
+}
+<link rel="stylesheet" href="~/Themes/Terrace/Content/css/stardrop-home.css" asp-append-version="true" />
+<script src="~/Themes/Terrace/Content/js/stardrop-home.js" asp-location="Footer" asp-append-version="true"></script>
+<div class="page home-page t-homepage">
+    <div class="page-body">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageTop })
+        @await Html.PartialAsync("_StardropSky")
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeProducts })
+        @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+        <section id="stardrop-gift-card" class="sd-home-gift">
+            <div>
+                <h2>Give them a little universe.</h2>
+                <p>Let them choose their own space books, stargazing gear, or cosmic keepsakes.</p>
+                <a href="@Url.Content("~/stardrop-digital-gift-card")">Shop the digital gift card <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="sd-home-gift__card" aria-hidden="true">
+                <span>✦</span>
+                <strong>stardrop.</strong>
+                <small>Gift Card</small>
+            </div>
+        </section>
+        @await Html.PartialAsync("_StardropFaq")
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBottom })
+    </div>
+</div>

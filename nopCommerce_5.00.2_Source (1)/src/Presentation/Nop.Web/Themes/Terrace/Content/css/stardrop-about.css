@@ -1,0 +1,18 @@
+.sd-about { width: min(100%, 72rem); margin-inline: auto; padding-bottom: clamp(2rem, 6vw, 5rem); }
+.sd-about__hero { min-height: clamp(18rem, 38vw, 29rem); display: grid; align-items: end; border-radius: 1.5rem; padding: clamp(1.5rem, 6vw, 4.5rem); color: #fff7f0; background: linear-gradient(90deg,#21142ff5,#2f204b66), url("../images/stardrop-sky.png") center / cover; }
+.sd-about__hero h1 { color: inherit; font: 500 clamp(2.6rem,7vw,5rem)/1.06 var(--font-display, Georgia); margin: .25rem 0 .7rem; }
+.sd-about__hero p { font-size: clamp(1rem,2vw,1.35rem); margin: 0; max-width: 35rem; }
+.sd-about__hero span { color: #ffcda0; font-size: 1.6rem; }
+.sd-about__story { max-width: 45rem; margin: clamp(2rem,6vw,4.5rem) auto; text-align: center; padding-inline: 1rem; }
+.sd-about h2 { font: 500 clamp(1.7rem,4vw,2.6rem)/1.15 var(--font-display, Georgia); margin: 0 0 .75rem; }
+.sd-about p { line-height: 1.6; }
+.sd-about__collections { padding-inline: clamp(0rem,4vw,3rem); }
+.sd-about__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.sd-about__grid a { display: grid; gap: .4rem; background: var(--color-soft); color: var(--color-ink); border: 1px solid var(--color-line); border-radius: 1rem; padding: 1.2rem; }
+.sd-about__grid a:hover { border-color: var(--color-accent); }
+.sd-about__grid strong { font-size: 1.08rem; }
+.sd-about__lumi { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1rem,3vw,2rem); margin: clamp(2rem,5vw,4rem) auto 0; padding: clamp(1rem,4vw,2.5rem); border-radius: 1.25rem; background: #281936; color: #fff7f0; }
+.sd-about__lumi h2 { color: inherit; }
+.sd-about__lumi img { object-fit: cover; border-radius: 1rem; }
+.sd-about__lumi p { margin: 0; max-width: 44rem; }
+@media(max-width: 640px) { .sd-about__grid { grid-template-columns: 1fr; } .sd-about__lumi { grid-template-columns: 1fr; } .sd-about__lumi img { width: 100px; height: 100px; } }

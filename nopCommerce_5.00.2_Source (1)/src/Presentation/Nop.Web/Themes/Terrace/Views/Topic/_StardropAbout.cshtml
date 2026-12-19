@@ -1,0 +1,32 @@
+@{
+    NopHtml.AppendCssFileParts("~/Themes/Terrace/Content/css/stardrop-about.css");
+}
+<article class="sd-about">
+    <header class="sd-about__hero">
+        <div>
+            <span aria-hidden="true">✦</span>
+            <h1 id="stardrop-about-title">About Stardrop</h1>
+            <p>For everyone who looks up and wants to know a little more.</p>
+        </div>
+    </header>
+    <section class="sd-about__story" aria-labelledby="sd-story-title">
+        <h2 id="sd-story-title">It started with the night sky</h2>
+        <p>Maybe it was the first time you spotted the Moon through a telescope. Maybe it was a child asking what stars are made of. Stardrop brings together things that help you follow that curiosity, whatever your age or experience.</p>
+    </section>
+    <section class="sd-about__collections" aria-labelledby="sd-collections-title">
+        <h2 id="sd-collections-title">Four ways to explore space</h2>
+        <div class="sd-about__grid">
+            <a href="@Url.Content("~/space-books")"><strong>Space Books</strong><span>Stories, illustrated guides, and books about the night sky.</span></a>
+            <a href="@Url.Content("~/stargazing-photography")"><strong>Stargazing &amp; Photography</strong><span>Telescopes and accessories for observing and capturing what you see.</span></a>
+            <a href="@Url.Content("~/space-toys-model-kits")"><strong>Space Toys &amp; Model Kits</strong><span>Puzzles and projects that let you build as you learn.</span></a>
+            <a href="@Url.Content("~/space-d%C3%A9cor-gifts")"><strong>Space Décor &amp; Gifts</strong><span>Lighting, art, and keepsakes for a space-inspired room.</span></a>
+        </div>
+    </section>
+    <section class="sd-about__lumi" aria-labelledby="sd-about-lumi-title">
+        <img src="@Url.Content("~/Themes/Terrace/Content/images/lumi.png")" loading="lazy" alt="" width="140" height="140" />
+        <div>
+            <h2 id="sd-about-lumi-title">Meet Lumi</h2>
+            <p>Lumi takes her name from <em>luminous</em>, which means giving off light. Open <strong>Ask Lumi</strong> and tell her what you want to explore. She can help you compare products and choose what fits your interests and budget.</p>
+        </div>
+    </section>
+</article>
