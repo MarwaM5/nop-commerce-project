@@ -1,4 +1,4 @@
-﻿@model CheckoutPaymentMethodModel
+@model CheckoutPaymentMethodModel
 @{
     Layout = "_ColumnsOne";
 
@@ -21,7 +21,7 @@
                 {
                     <div class="use-reward-points">
                         <input asp-for="UseRewardPoints"/>
-                        <label asp-for="UseRewardPoints">@string.Format(T("Checkout.UseRewardPoints").Text, Model.RewardPointsToUse, Model.RewardPointsBalance, Model.RewardPointsToUseAmount)</label>
+                        <label asp-for="UseRewardPoints">@string.Format(T("Checkout.UseRewardPoints").Text, Model.RewardPointsToUse, Model.RewardPointsBalance, System.Net.WebUtility.HtmlDecode(Model.RewardPointsToUseAmount))</label>
                         @if (Model.RewardPointsEnoughToPayForOrder)
                         {
                         <script asp-location="Footer">

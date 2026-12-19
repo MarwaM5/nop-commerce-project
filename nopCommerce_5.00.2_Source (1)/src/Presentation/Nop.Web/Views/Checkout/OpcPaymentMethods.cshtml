@@ -1,4 +1,4 @@
-﻿@model CheckoutPaymentMethodModel
+@model CheckoutPaymentMethodModel
 <div class="checkout-data">
     @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutPaymentMethodTop, additionalData = Model })
     <div class="section payment-method">
@@ -13,7 +13,7 @@
                 {
                     <input asp-for="UseRewardPoints" />
                 }
-                <label asp-for="UseRewardPoints">@string.Format(T("Checkout.UseRewardPoints").Text, Model.RewardPointsToUse, Model.RewardPointsBalance, Model.RewardPointsToUseAmount)</label>
+                <label asp-for="UseRewardPoints">@string.Format(T("Checkout.UseRewardPoints").Text, Model.RewardPointsToUse, Model.RewardPointsBalance, System.Net.WebUtility.HtmlDecode(Model.RewardPointsToUseAmount))</label>
                 @if (Model.RewardPointsEnoughToPayForOrder)
                 {
                     <script>

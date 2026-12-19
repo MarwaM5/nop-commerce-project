@@ -1,0 +1,16 @@
+@model FooterModel
+@{
+    ViewData["TerraceShippingUrl"] = await NopUrl.RouteTopicUrlAsync("shippinginfo");
+}
+<link rel="stylesheet" href="~/Themes/Terrace/Content/css/stardrop-storefront.css" asp-append-version="true" />
+<footer class="t-footer t-shell sd-footer">
+    <div class="t-container t-footer__top">
+        <div class="t-footer__brand sd-footer__brand">
+            @await Component.InvokeAsync(typeof(LogoViewComponent))
+            <p>For everyone who looks up.</p>
+            <div class="social">@await Component.InvokeAsync(typeof(SocialButtonsViewComponent))</div>
+        </div>
+        @await Component.InvokeAsync(typeof(FooterMenuViewComponent))
+    </div>
+    @await Html.PartialAsync("_Terrace.FooterBottom", Model)
+</footer>
