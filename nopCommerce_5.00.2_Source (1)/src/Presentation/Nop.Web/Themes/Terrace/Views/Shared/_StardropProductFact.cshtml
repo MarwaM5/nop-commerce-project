@@ -1,0 +1,36 @@
+@model (string Sku, bool Compact, string Description)
+
+@{
+    var (label, detail) = Model.Sku switch
+    {
+        "SD-BOOK-003" => ("Picture book", "A little mouse takes on a big job aboard a space shuttle. A read-aloud pick for young space fans."),
+        "SD-BOOK-017" => ("Meteor-shower story", "Rocket invites her neighborhood to watch a meteor shower in this illustrated story for children."),
+        "SD-SCOPE-001" => ("70 mm refractor with tripod", "A portable refractor with a tripod and backpack included."),
+        "SD-SCOPE-002" => ("70 mm refractor", "A telescope with a manual mount for exploring the Moon and bright planets."),
+        "SD-KIT-009" => ("10.5 × 7 × 7 cm assembled", "Build this metal model and display it on a desk or shelf. Dimensions are length × width × height."),
+        "SD-LIGHT-016" => ("Wall or ceiling projection", "This astronaut-shaped projector casts a space effect onto a bedroom wall or ceiling."),
+        _ => (null, null)
+    };
+}
+
+@{
+    if (Model.Compact && label == null && !string.IsNullOrWhiteSpace(Model.Description))
+    {
+        label = System.Net.WebUtility.HtmlDecode(System.Text.RegularExpressions.Regex.Replace(Model.Description, "<[^>]+>", " ")).Trim();
+    }
+}
+
+@if (!string.IsNullOrWhiteSpace(label) && System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en")
+{
+    if (Model.Compact)
+    {
+        <p class="sd-card-fact"><span aria-hidden="true">✦</span> @label</p>
+    }
+    else
+    {
+        <aside class="sd-product-fact" aria-label="Product highlight">
+            <strong><span aria-hidden="true">✦</span> @label</strong>
+            <p>@detail</p>
+        </aside>
+    }
+}

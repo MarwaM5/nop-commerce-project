@@ -1,0 +1,52 @@
+@{
+    var worlds = new[]
+    {
+        (Title: "Cosmic Stories", Category: "Space Books", Url: "/space-books", Copy: "Picture books for small explorers and night-sky guides for curious readers.", Tone: "rose"),
+        (Title: "Star Seekers", Category: "Stargazing & Photography", Url: "/stargazing-photography", Copy: "Find your first telescope or bring a little more of the night sky into focus.", Tone: "violet"),
+        (Title: "Little Explorers", Category: "Space Toys & Model Kits", Url: "/space-toys-model-kits", Copy: "Piece together a spacecraft or build a solar system of your own.", Tone: "gold"),
+        (Title: "Cosmic Treasures", Category: "Space Décor & Gifts", Url: "/space-d%C3%A9cor-gifts", Copy: "Find moon lamps, starry décor, and little gifts for space lovers.", Tone: "pink")
+    };
+}
+<div class="stardrop-sky" dir="ltr" data-stardrop-sky>
+    <canvas class="sd-stars" aria-hidden="true"></canvas>
+    <section class="sd-hero">
+        <div class="sd-wrap sd-hero-inner">
+            <div class="sd-intro">
+                <h1>Follow the stars. <em>Find your wonder.</em></h1>
+                <p>From bedtime stories to your first telescope, find a little magic in the night sky.</p>
+                <a class="sd-action" href="#stardrop-worlds">Explore the shop <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="sd-stage" aria-hidden="true">
+                <div class="sd-rig">
+                    <div class="sd-ring sd-ring-back"></div>
+                    <div class="sd-planet"></div>
+                    <div class="sd-ring sd-ring-front"></div>
+                    <div class="sd-orbit"><div class="sd-moon"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="sd-worlds sd-wrap" id="stardrop-worlds" aria-labelledby="stardrop-world-title">
+        <div class="sd-world-title">
+            <span aria-hidden="true">✧</span>
+            <h2 id="stardrop-world-title">Choose your universe</h2>
+            <p>Pick a planet to discover what’s inside.</p>
+        </div>
+        <div class="sd-world-grid">
+            @foreach (var world in worlds)
+            {
+                <a class="sd-world sd-@world.Tone" href="@Url.Content("~" + world.Url)" data-world-title="@world.Category" data-world-copy="@world.Copy" aria-controls="stardrop-world-preview">
+                    <span class="sd-mini" aria-hidden="true"></span>
+                    <strong>@world.Title</strong>
+                    <small>@world.Category</small>
+                </a>
+            }
+        </div>
+        <div class="sd-world-preview" id="stardrop-world-preview" hidden>
+            <div aria-live="polite"><h3></h3><p></p></div>
+            <a class="sd-action"></a>
+        </div>
+        @await Html.PartialAsync("_StardropOffers", "home")
+    </section>
+</div>
+

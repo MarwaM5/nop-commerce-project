@@ -1,0 +1,43 @@
+@model ProductDetailsModel.GiftCardModel
+@using Nop.Core.Domain.Catalog
+@if (Model.IsGiftCard)
+{
+    var digital = Model.GiftCardType == GiftCardType.Virtual;
+    NopHtml.AppendCssFileParts("~/Themes/Terrace/Content/css/gift-card.css");
+    <fieldset class="t-gift-card">
+        <legend>@(digital ? "Send a digital gift card" : "Personalize your gift card")</legend>
+        @if (digital)
+        {
+            <p class="t-gift-card__note">The recipient gets the gift code by email after the order is complete.</p>
+        }
+        <div class="t-gift-card__fields giftcard">
+            <div class="t-gift-card__field">
+                <label asp-for="RecipientName"></label>
+                <input asp-for="RecipientName" class="recipient-name" required />
+            </div>
+            @if (digital)
+            {
+                <div class="t-gift-card__field">
+                    <label asp-for="RecipientEmail"></label>
+                    <input asp-for="RecipientEmail" class="recipient-email" required />
+                </div>
+            }
+            <div class="t-gift-card__field">
+                <label asp-for="SenderName"></label>
+                <input asp-for="SenderName" class="sender-name" required />
+            </div>
+            @if (digital)
+            {
+                <div class="t-gift-card__field">
+                    <label asp-for="SenderEmail"></label>
+                    <input asp-for="SenderEmail" class="sender-email" required />
+                </div>
+            }
+            <div class="t-gift-card__field t-gift-card__field--wide">
+                <label asp-for="Message"></label>
+                <textarea asp-for="Message" class="message" rows="3" placeholder="Add a note for the recipient (optional)"></textarea>
+            </div>
+        </div>
+    </fieldset>
+}
+

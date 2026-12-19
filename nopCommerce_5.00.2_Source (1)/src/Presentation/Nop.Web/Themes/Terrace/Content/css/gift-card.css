@@ -1,0 +1,38 @@
+.t-gift-card {
+    min-inline-size: 0;
+    margin: 1.5rem 0 .75rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--color-line-strong, #dfbddb);
+    border-radius: 1.15rem;
+    background: linear-gradient(140deg, var(--color-soft, #f1e2f1), var(--color-canvas, #faf0f8));
+    color: var(--color-ink, #281937);
+}
+.t-gift-card legend {
+    padding-inline: .5rem;
+    font: 500 clamp(1.35rem, 3vw, 1.8rem) var(--font-display, Georgia);
+}
+.t-gift-card__note { color: var(--color-muted, #694d69); margin: 0 0 1.2rem; }
+.t-gift-card .t-gift-card__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem 1rem;
+    margin: 0;
+}
+.t-gift-card__field { display: grid; gap: .35rem; align-content: start; }
+.t-gift-card__field--wide { grid-column: 1 / -1; }
+.t-gift-card__field label { font-weight: 600; }
+.t-gift-card .t-gift-card__field :is(input, textarea) {
+    width: 100%;
+    border: 1px solid var(--color-line-strong, #dfbddb);
+    border-radius: .65rem;
+    background: var(--color-surface, #fff8f4);
+    color: var(--color-ink, #281937);
+    padding: .65rem .75rem;
+    min-height: 2.75rem;
+}
+.t-gift-card__field textarea { resize: vertical; }
+.t-gift-card :is(input, textarea):focus-visible { outline: 2px solid var(--color-accent, #f5a9d0); outline-offset: 2px; }
+@media (max-width: 480px) {
+    .t-gift-card .t-gift-card__fields { grid-template-columns: 1fr; }
+}
+

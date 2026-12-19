@@ -1,0 +1,31 @@
+@model string
+@inject Nop.Services.Discounts.IDiscountService DiscountService
+@{
+    var now = DateTime.UtcNow;
+    var offers = await DiscountService.GetAllDiscountsAsync(couponCode: "STARDROP20");
+    var offer = offers.FirstOrDefault(discount => discount.IsActive && discount.UsePercentage
+        && (!discount.StartDateUtc.HasValue || discount.StartDateUtc.Value <= now)
+        && (!discount.EndDateUtc.HasValue || discount.EndDateUtc.Value > now));
+}
+@if (offer is not null && System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en")
+{
+    <aside class="sd-offers @(Model == "home" ? "sd-offers--home" : "sd-offers--checkout")" aria-label="Store offers" data-offer-end="@(offer.EndDateUtc.HasValue ? DateTime.SpecifyKind(offer.EndDateUtc.Value, DateTimeKind.Utc).ToString("O") : null)">
+        <div class="sd-offers__inner">
+            <span class="sd-offers__spark" aria-hidden="true">✦</span>
+            <p><strong>Save @offer.DiscountPercentage.ToString("0.##")% on your Stardrop order.</strong>
+                <span>Enter <bdi class="sd-offers__code">@offer.CouponCode</bdi> in your cart.</span></p>
+            @if (Model == "cart")
+            {
+                <button type="button" class="sd-offers__action" data-sd-fill-coupon="@offer.CouponCode">Use code</button>
+            }
+            else if (Model == "checkout")
+            {
+                <a class="sd-offers__action" href="@Url.RouteUrl("ShoppingCart")">Go to cart</a>
+            }
+            else
+            {
+                <span class="sd-offers__spark sd-offers__spark--small" aria-hidden="true">✧</span>
+            }
+        </div>
+    </aside>
+}
