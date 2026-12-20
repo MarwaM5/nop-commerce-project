@@ -1,4 +1,4 @@
-﻿namespace Nop.Core.Domain.Customers;
+namespace Nop.Core.Domain.Customers;
 
 /// <summary>
 /// Represents default values related to customers data
@@ -104,6 +104,8 @@ public static partial class NopCustomerDefaults
     /// Gets a name of generic attribute to store the value of 'SelectedShippingOption'
     /// </summary>
     public static string SelectedShippingOptionAttribute => "SelectedShippingOption";
+
+    public static string CartShippingEstimateAttribute => "CartShippingEstimate";
 
     /// <summary>
     /// Gets a name of generic attribute to store the value of 'SelectedPickupPoint'

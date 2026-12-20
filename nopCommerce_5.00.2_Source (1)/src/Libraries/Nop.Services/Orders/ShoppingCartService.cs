@@ -600,7 +600,10 @@ public partial class ShoppingCartService : IShoppingCartService
 
         //reset checkout data
         if (resetCheckoutData)
+        {
             await ResetCheckoutDataAsync(customer, shoppingCartItem.StoreId);
+            await _genericAttributeService.SaveAttributeAsync<ShippingOption>(customer, NopCustomerDefaults.CartShippingEstimateAttribute, null, shoppingCartItem.StoreId);
+        }
         if (_shoppingCartSettings.VendorEnabled)
             await SetShoppingCartVendorAsync(customer, null, storeId);
 
@@ -1614,6 +1617,7 @@ public partial class ShoppingCartService : IShoppingCartService
 
         //reset checkout info
         await ResetCheckoutDataAsync(customer, storeId);
+        await _genericAttributeService.SaveAttributeAsync<ShippingOption>(customer, NopCustomerDefaults.CartShippingEstimateAttribute, null, storeId);
         if (_shoppingCartSettings.VendorEnabled)
             await SetShoppingCartVendorAsync(customer, null, storeId);
 
@@ -1786,7 +1790,10 @@ public partial class ShoppingCartService : IShoppingCartService
 
         //reset checkout data
         if (resetCheckoutData)
+        {
             await ResetCheckoutDataAsync(customer, shoppingCartItem.StoreId);
+            await _genericAttributeService.SaveAttributeAsync<ShippingOption>(customer, NopCustomerDefaults.CartShippingEstimateAttribute, null, shoppingCartItem.StoreId);
+        }
 
         var product = await _productService.GetProductByIdAsync(shoppingCartItem.ProductId);
 
@@ -1959,6 +1966,9 @@ public partial class ShoppingCartService : IShoppingCartService
         //clear reward points flag
         if (clearRewardPoints)
             await _genericAttributeService.SaveAttributeAsync(customer, NopCustomerDefaults.UseRewardPointsDuringCheckoutAttribute, false, storeId);
+
+        if (clearCheckoutAttributes)
+            await _genericAttributeService.SaveAttributeAsync<ShippingOption>(customer, NopCustomerDefaults.CartShippingEstimateAttribute, null, storeId);
 
         //clear selected shipping method
         if (clearShippingMethod)

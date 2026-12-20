@@ -1,4 +1,4 @@
-﻿@model EstimateShippingModel
+@model EstimateShippingModel
 
 <a href="#estimate-shipping-popup" 
    id="open-estimate-shipping-popup" 
@@ -24,6 +24,7 @@
             useCity: @Model.UseCity.ToString().ToLowerInvariant(),
             cityEl: '#@Html.IdFor(model => model.City)',
             requestDelay: @Model.RequestDelay,
+            closeOnApply: false,
             localizedData: {
                 noShippingOptionsMessage: '@JavaScriptEncoder.Default.Encode(T("Shipping.EstimateShippingPopUp.NoShippingOptions").Text)',
                 countryErrorMessage: '@JavaScriptEncoder.Default.Encode(T("Shipping.EstimateShipping.Country.Required").Text)',
@@ -48,10 +49,13 @@
                             Name: option.provider,
                             CountryId: option.address.countryId,
                             StateProvinceId: option.address.stateProvinceId,
+                            City: option.address.city,
                             ZipPostalCode: option.address.zipPostalCode
                         });
                     }
 
+                    var applyButton = $('#estimate-shipping-popup .apply-shipping-button');
+                    applyButton.prop('disabled', true);
                     $.ajax({
                         cache: false,
                         url: '@Html.Raw(Url.RouteUrl(NopRouteNames.Ajax.SELECT_SHIPPING_OPTION))' + (params ? '?' + params : ''),
@@ -71,7 +75,11 @@
                                 popUp.showErrorMessage(response.errors);
                             }
                         },
+                        error: function () {
+                            popUp.showErrorMessage(['@JavaScriptEncoder.Default.Encode(T("AjaxCart.Failure").Text)']);
+                        },
                         complete: function () {
+                            applyButton.prop('disabled', false);
                             displayAjaxLoading(false);
                         }
                     });
@@ -85,8 +93,7 @@
         let address = popUp.getShippingAddress();
         if (popUp.validateAddress(address))
             popUp.getShippingOptions(address);
-        else
-            popUp.selectShippingOption();
+
     });
 
 </script>

@@ -45,15 +45,17 @@ Open [localhost:59579](http://localhost:59579) and complete the nopCommerce inst
 
 ### Set up the Stardrop demo
 
-1. **Storefront.** Install a compatible Terrace theme and Theme Manager from Cartenvo, keeping the Stardrop files in `src/Presentation/Nop.Web/Themes/Terrace`. Activate Terrace in the admin panel and create the four collections and their products. The original store database and the Terrace package are separate from this repository.
-2. **Lumi.** Start Ollama and run `ollama pull qwen3.5:4b`. In the local Terrace `Views/Shared/_Root.cshtml`, add these lines before the `BodyEndHtmlTagBefore` widget call. Then open **Ask Lumi** in the storefront.
+1. **Storefront.** Install the 5.00 version of Terrace and Theme Manager from Cartenvo. Keep the Stardrop files already in `src/Presentation/Nop.Web/Themes/Terrace`. From the source folder, run the local overlay with PowerShell 7 to apply the storefront customizations to the installed theme.
 
-   ```cshtml
-   @{ Context.Items["Stardrop.LumiActive"] = true; }
-   @await Html.PartialAsync("_Lumi")
+   ```powershell
+   & ../Apply-StardropTerrace.ps1
    ```
 
-3. **Payments and email.** Build `src/NopCommerce.sln` to make the PayPal Commerce plugin available, then configure your own PayPal Sandbox account in admin. Configure SMTP and create a virtual gift card product to test sending and redemption.
+   Activate Terrace and create the collections and products in the admin panel. The original store database and the Terrace package are separate from this repository.
+2. **Lumi.** Start Ollama and run `ollama pull qwen3.5:4b`. Open **Ask Lumi** in the storefront after applying the overlay.
+3. **Checkout.** To show Pickup beside the delivery methods, enable **Display pickup in store on shipping method page** in **Configuration → Settings → Order settings**, then configure a real pickup point if your store offers pickup.
+4. **Payments and email.** Build `src/NopCommerce.sln` to make the PayPal Commerce plugin available, then configure your own PayPal Sandbox account in admin. Configure SMTP and create a virtual gift card product to test sending and redemption.
+
 
 ## Credits
 

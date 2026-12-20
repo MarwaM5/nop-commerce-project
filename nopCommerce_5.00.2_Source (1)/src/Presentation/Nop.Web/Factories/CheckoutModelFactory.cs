@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Nop.Core;
 using Nop.Core.Domain.Common;
 using Nop.Core.Domain.Customers;
@@ -172,7 +172,9 @@ public partial class CheckoutModelFactory : ICheckoutModelFactory
                 var selectedShippingOption = await _genericAttributeService
                     .GetAttributeAsync<ShippingOption>(customer, NopCustomerDefaults.SelectedShippingOptionAttribute, store.Id);
 
-                model.PickupInStore = selectedShippingOption is not null && selectedShippingOption.IsPickupInStore;
+                selectedShippingOption ??= await _genericAttributeService.GetAttributeAsync<ShippingOption>(customer,
+                    NopCustomerDefaults.CartShippingEstimateAttribute, store.Id);
+                model.PickupInStore = selectedShippingOption?.IsPickupInStore == true && pickupPointsResponse.PickupPoints.Any();
 
                 model.PickupPoints = await pickupPointsResponse.PickupPoints.SelectAwait(async point =>
                 {
@@ -257,6 +259,14 @@ public partial class CheckoutModelFactory : ICheckoutModelFactory
         model.ShipToSameAddress = !_orderSettings.DisableBillingAddressCheckoutStep;
 
         var customer = await _workContext.GetCurrentCustomerAsync();
+        if (model.ShipToSameAddressAllowed && _shippingSettings.AllowPickupInStore && !_orderSettings.DisplayPickupInStoreOnShippingMethodPage)
+        {
+            var store = await _storeContext.GetCurrentStoreAsync();
+            var estimate = await _genericAttributeService.GetAttributeAsync<ShippingOption>(customer,
+                NopCustomerDefaults.CartShippingEstimateAttribute, store.Id);
+            if (estimate?.IsPickupInStore == true)
+                model.ShipToSameAddress = false;
+        }
         if (await _customerService.IsGuestAsync(customer) && _taxSettings.EuVatEnabled)
         {
             model.VatNumber = customer.VatNumber;
@@ -423,6 +433,8 @@ public partial class CheckoutModelFactory : ICheckoutModelFactory
             //find a selected (previously) shipping method
             var selectedShippingOption = await _genericAttributeService.GetAttributeAsync<ShippingOption>(customer,
                 NopCustomerDefaults.SelectedShippingOptionAttribute, store.Id);
+            selectedShippingOption ??= await _genericAttributeService.GetAttributeAsync<ShippingOption>(customer,
+                NopCustomerDefaults.CartShippingEstimateAttribute, store.Id);
             if (selectedShippingOption != null)
             {
                 var shippingOptionToSelect = model.ShippingMethods.ToList()
@@ -515,7 +527,9 @@ public partial class CheckoutModelFactory : ICheckoutModelFactory
             if (shoppingCartTotal.redeemedRewardPoints > 0)
             {
                 model.DisplayRewardPoints = true;
-                model.RewardPointsToUseAmount = await _priceFormatter.FormatPriceAsync(shoppingCartTotal.redeemedRewardPointsAmount, true, false);
+                var rewardAmount = await _currencyService.ConvertFromPrimaryStoreCurrencyAsync(
+                    shoppingCartTotal.redeemedRewardPointsAmount, await _workContext.GetWorkingCurrencyAsync());
+                model.RewardPointsToUseAmount = await _priceFormatter.FormatPriceAsync(rewardAmount, true, false);
                 model.RewardPointsToUse = shoppingCartTotal.redeemedRewardPoints;
                 model.RewardPointsBalance = await _rewardPointService.GetRewardPointsBalanceAsync(customer.Id, store.Id);
 

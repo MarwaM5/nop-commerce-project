@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Newtonsoft.Json;
 using Nop.Core;
 using Nop.Core.Caching;
@@ -744,34 +744,27 @@ public partial class CatalogModelFactory : ICatalogModelFactory
         {
             selectedPriceRange = await GetConvertedPriceRangeAsync(command);
 
-            PriceRangeModel availablePriceRange = null;
-            if (!category.ManuallyPriceRange)
+            async Task<decimal> GetProductPriceAsync(ProductSortingEnum orderBy)
             {
-                async Task<decimal?> getProductPriceAsync(ProductSortingEnum orderBy)
-                {
-                    var products = await _productService.SearchProductsAsync(0, 1,
-                        categoryIds: categoryIds,
-                        storeId: currentStore.Id,
-                        visibleIndividuallyOnly: true,
-                        excludeFeaturedProducts: !_catalogSettings.IgnoreFeaturedProducts && !_catalogSettings.IncludeFeaturedProductsInNormalLists,
-                        orderBy: orderBy);
+                var products = await _productService.SearchProductsAsync(0, 1,
+                    categoryIds: categoryIds,
+                    storeId: currentStore.Id,
+                    visibleIndividuallyOnly: true,
+                    excludeFeaturedProducts: !_catalogSettings.IgnoreFeaturedProducts && !_catalogSettings.IncludeFeaturedProductsInNormalLists,
+                    orderBy: orderBy);
 
-                    return products?.FirstOrDefault()?.Price ?? 0;
-                }
-
-                availablePriceRange = new PriceRangeModel
-                {
-                    From = await getProductPriceAsync(ProductSortingEnum.PriceAsc),
-                    To = await getProductPriceAsync(ProductSortingEnum.PriceDesc)
-                };
+                return products.FirstOrDefault()?.Price ?? 0;
             }
-            else
+
+            var lowestPrice = await GetProductPriceAsync(ProductSortingEnum.PriceAsc);
+            var highestPrice = await GetProductPriceAsync(ProductSortingEnum.PriceDesc);
+            var availablePriceRange = new PriceRangeModel { From = lowestPrice, To = highestPrice };
+            if (category.ManuallyPriceRange)
             {
-                availablePriceRange = new PriceRangeModel
-                {
-                    From = category.PriceFrom,
-                    To = category.PriceTo
-                };
+                var lowerBound = Math.Max(category.PriceFrom, lowestPrice);
+                var upperBound = Math.Min(category.PriceTo, highestPrice);
+                availablePriceRange.From = lowerBound <= upperBound ? lowerBound : category.PriceFrom;
+                availablePriceRange.To = lowerBound <= upperBound ? upperBound : category.PriceTo;
             }
 
             model.PriceRangeFilter = await PreparePriceRangeFilterAsync(selectedPriceRange, availablePriceRange);

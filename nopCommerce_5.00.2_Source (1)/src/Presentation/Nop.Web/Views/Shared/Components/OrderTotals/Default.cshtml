@@ -1,4 +1,5 @@
-﻿@model OrderTotalsModel
+@model OrderTotalsModel
+@{ var shippingIsEstimate = ViewData["ShippingIsEstimate"] is true; }
 <div class="total-info">
     <table class="cart-total">
         <tbody>
@@ -25,7 +26,7 @@
             {
                 <tr class="shipping-cost">
                     <td class="cart-total-left">
-                        <label>@T("ShoppingCart.Totals.Shipping"):</label>
+                        <label>@(shippingIsEstimate ? "Estimated shipping" : T("ShoppingCart.Totals.Shipping").Text):</label>
                         @if (Model.RequiresShipping && !string.IsNullOrEmpty(Model.SelectedShippingMethod))
                         {
                             <span class="selected-shipping-method">@T("ShoppingCart.Totals.Shipping.Method", Model.SelectedShippingMethod)</span>
@@ -128,6 +129,10 @@
                         <span class="value-summary">@Model.RedeemedRewardPointsAmount</span>
                     </td>
                 </tr>
+            }
+            @if (shippingIsEstimate)
+            {
+                <tr class="shipping-estimate-note"><td colspan="2">The total updates after you confirm delivery or pickup.</td></tr>
             }
             <tr class="order-total">
                 <td class="cart-total-left">

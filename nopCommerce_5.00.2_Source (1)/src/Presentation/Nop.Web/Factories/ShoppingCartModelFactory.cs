@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Nop.Core;
 using Nop.Core.Caching;
@@ -1269,15 +1269,26 @@ public partial class ShoppingCartModelFactory : IShoppingCartModelFactory
             var store = await _storeContext.GetCurrentStoreAsync();
             if (model.RequiresShipping)
             {
+                var shippingOption = await _genericAttributeService.GetAttributeAsync<ShippingOption>(customer,
+                    NopCustomerDefaults.SelectedShippingOptionAttribute, store.Id);
                 var shoppingCartShippingBase = await _orderTotalCalculationService.GetShoppingCartShippingTotalAsync(cart);
+                if (!isEditable && shippingOption == null)
+                {
+                    shippingOption = await _genericAttributeService.GetAttributeAsync<ShippingOption>(customer,
+                        NopCustomerDefaults.CartShippingEstimateAttribute, store.Id);
+                    if (shippingOption != null)
+                    {
+                        var (estimatedRate, _) = await _orderTotalCalculationService.AdjustShippingRateAsync(shippingOption.Rate, cart, shippingOption.IsPickupInStore);
+                        (shoppingCartShippingBase, _) = await _taxService.GetShippingPriceAsync(estimatedRate, customer);
+                        model.ShippingIsEstimate = true;
+                    }
+                }
+
                 if (shoppingCartShippingBase.HasValue)
                 {
                     var shoppingCartShipping = await _currencyService.ConvertFromPrimaryStoreCurrencyAsync(shoppingCartShippingBase.Value, currentCurrency);
                     model.Shipping = await _priceFormatter.FormatShippingPriceAsync(shoppingCartShipping, true);
 
-                    //selected shipping method
-                    var shippingOption = await _genericAttributeService.GetAttributeAsync<ShippingOption>(customer,
-                        NopCustomerDefaults.SelectedShippingOptionAttribute, store.Id);
                     if (shippingOption != null)
                         model.SelectedShippingMethod = shippingOption.Name;
                 }

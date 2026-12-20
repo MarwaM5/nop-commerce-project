@@ -3,12 +3,13 @@
     ViewData["TerraceShippingUrl"] = await NopUrl.RouteTopicUrlAsync("shippinginfo");
 }
 <link rel="stylesheet" href="~/Themes/Terrace/Content/css/stardrop-storefront.css" asp-append-version="true" />
+<script src="~/Themes/Terrace/Content/js/stardrop-orbit.js" asp-location="Footer" asp-append-version="true"></script>
 <footer class="t-footer t-shell sd-footer">
     <div class="t-container t-footer__top">
         <div class="t-footer__brand sd-footer__brand">
             @await Component.InvokeAsync(typeof(LogoViewComponent))
-            <p>For everyone who looks up.</p>
-            <div class="social">@await Component.InvokeAsync(typeof(SocialButtonsViewComponent))</div>
+            <p class="sd-footer__tagline">For everyone who looks up.</p>
+
         </div>
         @await Component.InvokeAsync(typeof(FooterMenuViewComponent))
     </div>

@@ -1,4 +1,4 @@
-﻿@model CheckoutShippingMethodModel
+@model CheckoutShippingMethodModel
 @{
     Layout = "_ColumnsOne";
 
@@ -18,10 +18,6 @@
             <form asp-route="@NopRouteNames.Standard.CHECKOUT_SHIPPING_METHOD" method="post">
                 @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutShippingMethodTop, additionalData = Model })
 
-                @if (Model.DisplayPickupInStore && Model.PickupPointsModel.AllowPickupInStore)
-                {
-                    @await Html.PartialAsync("_PickupPoints", Model.PickupPointsModel)
-                }
 
                 @if (Model.PickupPointsModel == null || !Model.PickupPointsModel.PickupInStoreOnly)
                 {
@@ -33,7 +29,7 @@
                                 var shippingMethod = Model.ShippingMethods[i];
                                 <li>
                                     <div class="method-name">
-                                        <input id="shippingoption_@(i)" type="radio" name="shippingoption" value="@(shippingMethod.Name)___@(shippingMethod.ShippingRateComputationMethodSystemName)" checked="@shippingMethod.Selected" />
+                                        <input id="shippingoption_@(i)" type="radio" name="shippingoption" value="@(shippingMethod.Name)___@(shippingMethod.ShippingRateComputationMethodSystemName)" checked="@(shippingMethod.Selected && Model.PickupPointsModel?.PickupInStore != true)" />
                                         <label for="shippingoption_@(i)">@T("Checkout.SelectShippingMethod.MethodAndFee", shippingMethod.Name, shippingMethod.Fee)</label>
                                     </div>
                                     @if (!string.IsNullOrEmpty(shippingMethod.Description))
@@ -59,9 +55,6 @@
                                 @T("Checkout.ShippingMethod.ShippingFromMultipleLocations")
                             </div>
                         }
-                        <div class="buttons">
-                            <button type="submit" name="nextstep" class="button-1 shipping-method-next-step-button">@T("Checkout.NextButton")</button>
-                        </div>
                     }
                     else
                     {
@@ -75,6 +68,14 @@
                         </div>
                     }
                 }
+
+                @if (Model.DisplayPickupInStore && Model.PickupPointsModel.AllowPickupInStore)
+                {
+                    @await Html.PartialAsync("_PickupPoints", Model.PickupPointsModel, new ViewDataDictionary(ViewData) { ["PickupAsShippingMethod"] = true })
+                }
+                <div class="buttons">
+                    <button type="submit" name="nextstep" class="button-1 shipping-method-next-step-button">@T("Checkout.NextButton")</button>
+                </div>
 
                 @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutShippingMethodBottom, additionalData = Model })
             </form>

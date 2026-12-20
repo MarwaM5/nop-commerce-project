@@ -1,0 +1,38 @@
+@model CheckoutCompletedModel
+@{
+    Layout = "_ColumnsOne";
+    NopHtml.AddTitleParts(T("Checkout.ThankYou").Text);
+    NopHtml.AppendPageCssClassParts("html-checkout-page");
+    NopHtml.AppendPageCssClassParts("html-order-completed-page");
+
+    var orderUrl = Url.RouteUrl(NopRouteNames.Standard.ORDER_DETAILS, new { orderID = Model.OrderId });
+    var shopUrl = Url.RouteUrl(NopRouteNames.General.HOMEPAGE);
+}
+<div class="page checkout-page order-completed-page sd-order-success">
+    @if (!Model.OnePageCheckoutEnabled)
+    {
+        @await Component.InvokeAsync(typeof(CheckoutProgressViewComponent), new { step = CheckoutProgressStep.Complete })
+    }
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutCompletedTop, additionalData = Model })
+
+    <section class="sd-order-success__card" aria-labelledby="sd-order-success-title">
+        <div class="sd-order-success__hero">
+            <span class="sd-order-success__seal" aria-hidden="true">✓</span>
+            <h1 id="sd-order-success-title">@T("Checkout.ThankYou")</h1>
+            <p>@T("Checkout.YourOrderHasBeenSuccessfullyProcessed")</p>
+        </div>
+        <div class="sd-order-success__receipt">
+            <div class="sd-order-success__ref">
+                <span>@T("Checkout.OrderNumber")</span>
+                <strong><bdi>@Model.CustomOrderNumber</bdi></strong>
+            </div>
+            <div class="sd-order-success__actions">
+                <a class="sd-order-success__primary" href="@orderUrl">@T("Account.CustomerOrders.OrderDetails") <span aria-hidden="true">↗</span></a>
+                <a class="order-completed-continue-button sd-order-success__continue" href="@shopUrl">@T("ShoppingCart.ContinueShopping")</a>
+            </div>
+        </div>
+    </section>
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutCompletedBottom, additionalData = Model })
+</div>

@@ -1,8 +1,9 @@
-﻿function createEstimateShippingPopUp(settings) {
+function createEstimateShippingPopUp(settings) {
   var defaultSettings = {
     opener: false,
     form: false,
     requestDelay: 300,
+    closeOnApply: true,
     urlFactory: false,
     handlers: {},
     localizedData: false,
@@ -32,7 +33,7 @@
         var option = self.getActiveShippingOption();
         if (option && option.provider && option.price) {
           self.selectShippingOption(option);
-          self.closePopup();
+          if (self.settings.closeOnApply) self.closePopup();
         }
       });
 
@@ -75,20 +76,20 @@
     },
     
     getShippingOptions: function (address) {
-      if (!this.validateAddress(address))
-        return;
-
       var self = this;
+      clearTimeout(self.params.delayTimer);
+      if (self.params.jqXHR && self.params.jqXHR.readyState !== 4)
+        self.params.jqXHR.abort();
+
+      if (!self.validateAddress(address))
+        return;
 
       self.setLoadWaiting();
 
       if (self.settings.handlers.load)
         self.settings.handlers.load();
 
-      clearTimeout(self.params.delayTimer);
       self.params.delayTimer = setTimeout(function () {
-        if (self.params.jqXHR && self.params.jqXHR.readyState !== 4)
-          self.params.jqXHR.abort();
 
         var url = self.settings.urlFactory(address);
         if (url) {
@@ -218,7 +219,7 @@
 
       var self = this;
 
-      shippingOption.on('click', function () {
+      shippingOption.on('click change', function () {
         $('input[name="shipping-option' + '-' + self.settings.contentEl + '"]', $(this)).prop('checked', true);
         $('.shipping-option.active', $(self.settings.contentEl)).removeClass('active');
         $(this).addClass('active');

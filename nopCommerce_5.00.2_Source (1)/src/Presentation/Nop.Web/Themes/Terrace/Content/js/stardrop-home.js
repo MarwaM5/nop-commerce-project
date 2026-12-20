@@ -207,4 +207,3 @@
         rig.style.setProperty("--sd-ry", spin + "deg");
     });
 })();
-

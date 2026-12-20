@@ -1,40 +1,48 @@
-﻿@model CheckoutPickupPointsModel
+@model CheckoutPickupPointsModel
 
 @using System.Text
+@{
+    var pickupAsShippingMethod = ViewData["PickupAsShippingMethod"] is true;
+}
 
 @if (!Model.PickupInStoreOnly && Model.PickupPoints.Any())
 {
-    <div class="section pickup-in-store">
-        <div class="selector">
-            <input asp-for="PickupInStore" onclick="togglePickupInStore(this)" />
-            <label asp-for="PickupInStore">@T("Checkout.PickupPoints")</label>
-        </div>
-        <div class="description">
-            @T("Checkout.PickupPoints.Description")
-        </div>
-        <script asp-location="Footer">
-            $(function() {
-                togglePickupInStore($("#@Html.IdFor(model => model.PickupInStore)")[0]);
-
-                $(document).on('checkout_toggle_pickup_in_store', function (e) {
-                    if (e.checked)
-                        $('.method-list').hide();
-                    else
-                        $('.method-list').show();
-                });
-            });
-
-            function togglePickupInStore(pickupInStore) {
-                if (pickupInStore.checked) {
-                    $('#pickup-points-form').show();
-                    $('.method-list').hide();
-                } else {
-                    $('#pickup-points-form').hide();
-                    $('.method-list').show();
-                }
-
-                $(document).trigger({ type: "checkout_toggle_pickup_in_store", checked: pickupInStore.checked });
+    <div class="section pickup-in-store @(pickupAsShippingMethod ? "sd-pickup-as-method" : null)">
+        <div class="selector sd-pickup-toggle">
+            @if (pickupAsShippingMethod)
+            {
+                <input id="@Html.IdFor(model => model.PickupInStore)" type="radio" name="shippingoption" value="pickup-in-store" checked="@Model.PickupInStore" />
+                <input type="hidden" name="PickupInStore" value="@Model.PickupInStore.ToString().ToLowerInvariant()" />
             }
+            else
+            {
+                <input asp-for="PickupInStore" />
+            }
+            <label for="@Html.IdFor(model => model.PickupInStore)">
+                <strong>@T("Checkout.PickupPoints")</strong>
+                <span>@T("Checkout.PickupPoints.Description")</span>
+            </label>
+        </div>
+        <script>
+            $(function () {
+                var pickup = $('#@Html.IdFor(model => model.PickupInStore)');
+                var section = pickup.closest('.checkout-data, .page');
+                function syncPickup() {
+                    var checked = pickup.prop('checked');
+                    section.find('#pickup-points-form').toggle(checked);
+                    if (@pickupAsShippingMethod.ToString().ToLowerInvariant()) {
+                        section.find('input[type="hidden"][name="PickupInStore"]').val(String(checked));
+                    } else {
+                        section.find('#shipping-addresses-form, #shipping-methods-form, .shipping-method .method-list, #edit-shipping-address-buttons').toggle(!checked);
+                        $(document).trigger({ type: 'checkout_toggle_pickup_in_store', checked: checked });
+                    }
+                }
+                if (@pickupAsShippingMethod.ToString().ToLowerInvariant())
+                    section.find('input[name="shippingoption"]').on('change', syncPickup);
+                else
+                    pickup.on('change', syncPickup);
+                syncPickup();
+            });
         </script>
     </div>
 }
@@ -198,12 +206,15 @@
             </div>
         }
     }
-    <div class="message-error">
-        <ul>
-            @foreach (var warning in Model.Warnings)
-            {
-                <li>@warning</li>
-            }
-        </ul>
-    </div>
+    @if (Model.Warnings.Any())
+    {
+        <div class="message-error">
+            <ul>
+                @foreach (var warning in Model.Warnings)
+                {
+                    <li>@warning</li>
+                }
+            </ul>
+        </div>
+    }
 </div>

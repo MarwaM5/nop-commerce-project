@@ -38,6 +38,10 @@
                         }
                     </li>
                 }
+                @if (string.Equals(menu.Name, "Information", StringComparison.OrdinalIgnoreCase))
+                {
+                    <li><a href="@(Url.RouteUrl(NopRouteNames.General.HOMEPAGE))#stardrop-faq">FAQs</a></li>
+                }
             </ul>
         </div>
     }

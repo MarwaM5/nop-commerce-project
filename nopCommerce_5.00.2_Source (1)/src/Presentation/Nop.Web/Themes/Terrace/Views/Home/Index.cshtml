@@ -24,21 +24,24 @@
     <div class="page-body">
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageTop })
         @await Html.PartialAsync("_StardropSky")
-        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeProducts })
-        @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
-        <section id="stardrop-gift-card" class="sd-home-gift">
-            <div>
-                <h2>Give them a little universe.</h2>
-                <p>Let them choose their own space books, stargazing gear, or cosmic keepsakes.</p>
-                <a href="@Url.Content("~/stardrop-digital-gift-card")">Shop the digital gift card <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="sd-home-gift__card" aria-hidden="true">
-                <span>✦</span>
-                <strong>stardrop.</strong>
-                <small>Gift Card</small>
-            </div>
-        </section>
-        @await Html.PartialAsync("_StardropFaq")
-        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBottom })
+        <div class="sd-home-orbit" data-stardrop-orbit>
+            <div class="sd-orbit__effect" aria-hidden="true"><canvas></canvas></div>
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeProducts })
+            @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+            <section id="stardrop-gift-card" class="sd-home-gift">
+                <div>
+                    <h2>Give them a little universe.</h2>
+                    <p>Let them choose their own space books, stargazing gear, or cosmic keepsakes.</p>
+                    <a href="@Url.Content("~/stardrop-digital-gift-card")">Shop the digital gift card <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="sd-home-gift__card" aria-hidden="true">
+                    <span>✦</span>
+                    <strong>stardrop.</strong>
+                    <small>Gift Card</small>
+                </div>
+            </section>
+            @await Html.PartialAsync("_StardropFaq")
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBottom })
+        </div>
     </div>
 </div>

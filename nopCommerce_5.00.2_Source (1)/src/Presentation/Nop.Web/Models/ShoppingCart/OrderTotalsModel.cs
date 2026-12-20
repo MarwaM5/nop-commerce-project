@@ -1,4 +1,4 @@
-﻿using Nop.Web.Framework.Models;
+using Nop.Web.Framework.Models;
 
 namespace Nop.Web.Models.ShoppingCart;
 
@@ -16,6 +16,7 @@ public partial record OrderTotalsModel : BaseNopModel
     public string SubTotalDiscount { get; set; }
 
     public string Shipping { get; set; }
+    public bool ShippingIsEstimate { get; set; }
     public bool RequiresShipping { get; set; }
     public string SelectedShippingMethod { get; set; }
     public bool HideShippingTotal { get; set; }

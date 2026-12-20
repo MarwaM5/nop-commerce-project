@@ -21,7 +21,7 @@
                 {
                     <div class="use-reward-points">
                         <input asp-for="UseRewardPoints"/>
-                        <label asp-for="UseRewardPoints">@string.Format(T("Checkout.UseRewardPoints").Text, Model.RewardPointsToUse, Model.RewardPointsBalance, System.Net.WebUtility.HtmlDecode(Model.RewardPointsToUseAmount))</label>
+                        <label for="@Html.IdFor(model => model.UseRewardPoints)">@await Html.PartialAsync("_StardropRewardPointsLabel", Model)</label>
                         @if (Model.RewardPointsEnoughToPayForOrder)
                         {
                         <script asp-location="Footer">

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using Nop.Core;
 using Nop.Core.Domain.Common;
@@ -156,6 +156,10 @@ public partial class CheckoutController : BasePublicController
     /// <returns>The value indicating whether the "pickup in store" is allowed</returns>
     protected virtual bool ParsePickupInStore(IFormCollection form)
     {
+        var shippingOption = form["shippingoption"].FirstOrDefault();
+        if (!string.IsNullOrWhiteSpace(shippingOption))
+            return string.Equals(shippingOption, "pickup-in-store", StringComparison.Ordinal);
+
         var pickupInStore = false;
 
         var pickupInStoreParameter = form["PickupInStore"].FirstOrDefault();
@@ -949,7 +953,7 @@ public partial class CheckoutController : BasePublicController
         var model = await _checkoutModelFactory.PrepareShippingMethodModelAsync(cart, await _customerService.GetCustomerShippingAddressAsync(customer));
 
         if (_shippingSettings.BypassShippingMethodSelectionIfOnlyOne &&
-            model.ShippingMethods.Count == 1)
+            model.ShippingMethods.Count == 1 && model.PickupPointsModel?.PickupInStore != true)
         {
             //if we have only one shipping method, then a customer doesn't have to choose a shipping method
             await _genericAttributeService.SaveAttributeAsync(customer,
@@ -1371,7 +1375,7 @@ public partial class CheckoutController : BasePublicController
         var customer = await _workContext.GetCurrentCustomerAsync();
         var shippingMethodModel = await _checkoutModelFactory.PrepareShippingMethodModelAsync(cart, await _customerService.GetCustomerShippingAddressAsync(customer));
         if (_shippingSettings.BypassShippingMethodSelectionIfOnlyOne &&
-            shippingMethodModel.ShippingMethods.Count == 1)
+            shippingMethodModel.ShippingMethods.Count == 1 && shippingMethodModel.PickupPointsModel?.PickupInStore != true)
         {
             var store = await _storeContext.GetCurrentStoreAsync();
             //if we have only one shipping method, then a customer doesn't have to choose a shipping method

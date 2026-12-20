@@ -1,16 +1,17 @@
-﻿@model EstimateShippingModel
+@model EstimateShippingModel
 
 <link rel="stylesheet" href="~/lib_npm/magnific-popup/magnific-popup.css" />
 <script asp-exclude-from-bundle="true" src="~/js/public.estimateshipping.popup.js" asp-location="Footer"></script>
 <script asp-exclude-from-bundle="true" src="~/lib_npm/magnific-popup/jquery.magnific-popup.min.js" asp-location="Footer"></script>
 
 <div class="ship-to-title">
-    <strong>@T("Shipping.EstimateShippingPopUp.ShipToTitle")</strong>
+    <h2>@T("Shipping.EstimateShippingPopUp.ShipToTitle")</h2>
 </div>
 
 <div class="estimate-shipping-row shipping-address">
     <div class="estimate-shipping-row-item address-item">
         <div class="estimate-shipping-row">
+            <label asp-for="CountryId">@T("Shipping.EstimateShippingPopUp.Country")</label>
             <select asp-for="CountryId"
                     asp-items="Model.AvailableCountries"
                     class="estimate-shipping-address-control"
@@ -24,6 +25,7 @@
     </div>
     <div class="estimate-shipping-row-item address-item">
         <div class="estimate-shipping-row">
+            <label asp-for="StateProvinceId">@T("Shipping.EstimateShippingPopUp.StateProvince")</label>
             <select asp-for="StateProvinceId"
                 asp-items="Model.AvailableStates"
                 class="estimate-shipping-address-control"
@@ -34,6 +36,7 @@
         <div class="estimate-shipping-row">
             @if (Model.UseCity)
             {
+                <label asp-for="City">@T("Shipping.EstimateShippingPopUp.City")</label>
                 <input asp-for="City"
                        class="estimate-shipping-address-control"
                        placeholder="@T("Shipping.EstimateShippingPopUp.City")" />
@@ -41,6 +44,7 @@
             }
             else
             {
+                <label asp-for="ZipPostalCode">@T("Shipping.EstimateShippingPopUp.ZipPostalCode")</label>
                 <input asp-for="ZipPostalCode"
                        class="estimate-shipping-address-control"
                        placeholder="@T("Shipping.EstimateShippingPopUp.ZipPostalCode")" />
@@ -70,12 +74,12 @@
             </div>
         </div>
     </div>
-    <div class="shipping-options-body">
+    <div class="shipping-options-body" aria-live="polite">
         <div class="no-shipping-options">@T("Shipping.EstimateShippingPopUp.NoShippingOptions")</div>
     </div>
 </div>
 
 <div class="apply-shipping-button-container">
     <button type="button" class="button-2 apply-shipping-button">@T("Shipping.EstimateShippingPopUp.SelectShippingOption.Button")</button>
-    <div class="message-failure"></div>
+    <div class="message-failure" role="status"></div>
 </div>

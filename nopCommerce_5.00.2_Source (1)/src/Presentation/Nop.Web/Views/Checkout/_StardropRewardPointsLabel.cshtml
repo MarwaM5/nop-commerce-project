@@ -1,0 +1,10 @@
+@model CheckoutPaymentMethodModel
+@{
+    var isEnglish = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
+    var amount = System.Net.WebUtility.HtmlDecode(System.Net.WebUtility.HtmlDecode(Model.RewardPointsToUseAmount));
+}
+<span class="sd-rewards__copy">
+    <strong>@T("Account.RewardPoints")</strong>
+    <span>@(isEnglish ? $"Use {Model.RewardPointsToUse} of your {Model.RewardPointsBalance} points on this order" : string.Format(T("Checkout.UseRewardPoints").Text, Model.RewardPointsToUse, Model.RewardPointsBalance, amount))</span>
+</span>
+<span class="sd-rewards__value" dir="auto">−@amount</span>

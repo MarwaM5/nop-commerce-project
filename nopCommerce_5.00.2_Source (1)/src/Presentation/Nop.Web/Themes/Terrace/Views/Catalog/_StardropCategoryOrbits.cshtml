@@ -1,0 +1,51 @@
+@model CategoryModel
+@using Nop.Core.Domain.Catalog
+@inject Nop.Services.Catalog.ICategoryService categoryService
+@inject Nop.Services.Localization.ILocalizationService localizationService
+@inject Nop.Services.Media.IPictureService pictureService
+@inject Nop.Services.Seo.IUrlRecordService urlRecordService
+@{
+    var current = await categoryService.GetCategoryByIdAsync(Model.Id);
+    if (current == null)
+        return;
+
+    var trail = await categoryService.GetCategoryBreadCrumbAsync(current);
+    var parent = trail.Count > 1 ? trail[^2] : null;
+    var groups = parent == null ? new[] { current } : new[] { parent, current };
+}
+@foreach (var group in groups)
+{
+    var categories = await categoryService.GetAllCategoriesByParentCategoryIdAsync(group.Id);
+    if (categories.Count == 0)
+        continue;
+
+    var groupName = await localizationService.GetLocalizedAsync(group, category => category.Name);
+    var groupUrl = await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = await urlRecordService.GetSeNameAsync(group) });
+<nav class="sd-category-orbits" aria-label="@groupName">
+    <ul>
+        <li>
+            <a class="sd-category-orbit sd-category-orbit--all" href="@groupUrl" aria-current="@(group.Id == Model.Id ? "page" : null)">
+                <span class="sd-category-orbit__planet" aria-hidden="true">✦</span>
+                <span>All @groupName</span>
+            </a>
+        </li>
+        @foreach (var category in categories)
+        {
+            var name = await localizationService.GetLocalizedAsync(category, item => item.Name);
+            var url = await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = await urlRecordService.GetSeNameAsync(category) });
+            var image = await pictureService.GetPictureUrlAsync(category.PictureId, 96, showDefaultPicture: false);
+            <li>
+                <a class="sd-category-orbit" href="@url" aria-current="@(category.Id == Model.Id ? "page" : null)">
+                    <span class="sd-category-orbit__planet" aria-hidden="true">
+                        @if (!string.IsNullOrEmpty(image))
+                        {
+                            <img src="@image" alt="" width="48" height="48" loading="lazy" />
+                        }
+                    </span>
+                    <span>@name</span>
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
+}

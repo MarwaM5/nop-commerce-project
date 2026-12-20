@@ -1,0 +1,25 @@
+@model ShoppingCartModel
+@{
+    Layout = "_ColumnsOne";
+
+    //title
+    NopHtml.AddTitleParts(T("PageTitle.ShoppingCart").Text);
+    //page class
+    NopHtml.AppendPageCssClassParts("html-shopping-cart-page");
+}
+@if (!Model.OnePageCheckoutEnabled)
+{
+    @await Component.InvokeAsync(typeof(CheckoutProgressViewComponent), new {step = CheckoutProgressStep.Cart})
+}
+<div class="page shopping-cart-page sd-shopping-cart">
+    <div class="page-title">
+        <h1>@T("ShoppingCart")</h1>
+        @if (Model.Items.Count > 0)
+        {
+            <span class="sd-cart-count">@T("ShoppingCart.Mini.Items", Model.Items.Sum(item => item.Quantity))</span>
+        }
+    </div>
+    <div class="page-body">
+        @await Component.InvokeAsync(typeof(OrderSummaryViewComponent), new { overriddenModel = Model})
+    </div>
+</div>

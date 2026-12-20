@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Nop.Core;
 using Nop.Core.Domain.Orders;
 using Nop.Services.Orders;
@@ -31,6 +31,7 @@ public partial class OrderTotalsViewComponent : NopViewComponent
         var cart = await _shoppingCartService.GetShoppingCartAsync(await _workContext.GetCurrentCustomerAsync(), ShoppingCartType.ShoppingCart, store.Id);
 
         var model = await _shoppingCartModelFactory.PrepareOrderTotalsModelAsync(cart, isEditable);
+        ViewData["ShippingIsEstimate"] = model.ShippingIsEstimate;
         return await ViewAsync(model);
     }
 }

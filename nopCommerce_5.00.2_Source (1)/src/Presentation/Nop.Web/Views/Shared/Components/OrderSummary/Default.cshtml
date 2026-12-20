@@ -1,4 +1,4 @@
-@model ShoppingCartModel
+﻿@model ShoppingCartModel
 
 @using Nop.Core
 @using Nop.Core.Domain.Orders
@@ -66,7 +66,6 @@
                     {
                         <button type="submit" name="updatecart" id="updatecart" class="button-2 update-cart-button" style="display: none;">@T("ShoppingCart.UpdateCart")</button>
                         <button type="submit" name="continueshopping" class="button-2 continue-shopping-button">@T("ShoppingCart.ContinueShopping")</button>
-                        @await Component.InvokeAsync(typeof(ShoppingCartEstimateShippingViewComponent))
                     }
                 </div>
 

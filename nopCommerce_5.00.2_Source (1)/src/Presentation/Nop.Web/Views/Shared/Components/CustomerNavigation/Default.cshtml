@@ -1,4 +1,5 @@
 ﻿@model CustomerNavigationModel
+@inject Nop.Core.Domain.Catalog.CatalogSettings catalogSettings
 <section class="block block-account-navigation">
     <h2 class="title">
         @T("Account.Navigation")
@@ -10,6 +11,12 @@
             {
                 <li class="@item.ItemClass @(Model.SelectedTab == item.Tab ? "active" : "inactive")">
                     <a href="@Url.RouteUrl(item.RouteName)">@(item.Title)</a>
+                </li>
+            }
+            @if (catalogSettings.CompareProductsEnabled)
+            {
+                <li class="compare-products inactive">
+                    <a href="@Url.RouteUrl(NopRouteNames.General.COMPARE_PRODUCTS)">@T("Products.Compare.Title")</a>
                 </li>
             }
             @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.AccountNavigationAfter, additionalData = Model })

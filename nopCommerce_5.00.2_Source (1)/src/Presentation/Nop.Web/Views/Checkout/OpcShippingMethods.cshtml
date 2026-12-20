@@ -1,21 +1,6 @@
-﻿@model CheckoutShippingMethodModel
+@model CheckoutShippingMethodModel
 
 <div class="checkout-data">
-    @if (Model.DisplayPickupInStore && Model.PickupPointsModel.AllowPickupInStore)
-    {
-        @await Html.PartialAsync("_PickupPoints", Model.PickupPointsModel)
-        <script>
-            $(function() {
-                $(document).unbind('checkout_toggle_pickup_in_store');
-                $(document).on('checkout_toggle_pickup_in_store', function (e) {
-                    if (e.checked)
-                        $('#shipping-methods-form').hide();
-                    else
-                        $('#shipping-methods-form').show();
-                });
-            });
-        </script>
-    }
     @if (Model.PickupPointsModel == null || !Model.PickupPointsModel.PickupInStoreOnly)
     {
         <div class="section shipping-method" id="shipping-methods-form">
@@ -28,7 +13,7 @@
                         var shippingMethod = Model.ShippingMethods[i];
                         <li>
                             <div class="method-name">
-                                <input id="shippingoption_@(i)" type="radio" name="shippingoption" value="@(shippingMethod.Name)___@(shippingMethod.ShippingRateComputationMethodSystemName)" checked="@shippingMethod.Selected" />
+                                <input id="shippingoption_@(i)" type="radio" name="shippingoption" value="@(shippingMethod.Name)___@(shippingMethod.ShippingRateComputationMethodSystemName)" checked="@(shippingMethod.Selected && Model.PickupPointsModel?.PickupInStore != true)" />
                                 <label for="shippingoption_@(i)">@T("Checkout.SelectShippingMethod.MethodAndFee", shippingMethod.Name, shippingMethod.Fee)</label>
                             </div>
                             @if (!string.IsNullOrEmpty(shippingMethod.Description))
@@ -68,5 +53,9 @@
             }
             @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutShippingMethodBottom, additionalData = Model })
         </div>
+    }
+    @if (Model.DisplayPickupInStore && Model.PickupPointsModel.AllowPickupInStore)
+    {
+        @await Html.PartialAsync("_PickupPoints", Model.PickupPointsModel, new ViewDataDictionary(ViewData) { ["PickupAsShippingMethod"] = true })
     }
 </div>

@@ -572,7 +572,8 @@ public partial class ShoppingCartController : BasePublicController
         await _genericAttributeService.SaveAttributeAsync<PickupPoint>(customer,
             NopCustomerDefaults.SelectedPickupPointAttribute, null, store.Id);
 
-        //cache shipping option
+        //Keep the cart estimate when checkout resets confirmed shipping selections.
+        await _genericAttributeService.SaveAttributeAsync(customer, NopCustomerDefaults.CartShippingEstimateAttribute, selectedShippingOption, store.Id);
         await _genericAttributeService.SaveAttributeAsync(customer,
             NopCustomerDefaults.SelectedShippingOptionAttribute, selectedShippingOption, store.Id);
 
