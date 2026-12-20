@@ -380,3 +380,15 @@ body:has(.sd-home-orbit) .t-footer {
         transform: translateY(-3px);
     }
 }
+[dir="rtl"] .sd-hero::before {
+    inset: 0 auto 0 0;
+    mask-image: radial-gradient(ellipse 70% 61% at 34% 48%, #000 18%, #000c 43%, transparent 88%);
+}
+[lang="ar"] .stardrop-sky {
+    --sd-heading: Tahoma, Arial, sans-serif;
+}
+@media (max-width: 760px) {
+    [dir="rtl"] .sd-hero::before {
+        mask-image: radial-gradient(ellipse 68% 35% at 43% 73%, #000 10%, transparent 95%);
+    }
+}

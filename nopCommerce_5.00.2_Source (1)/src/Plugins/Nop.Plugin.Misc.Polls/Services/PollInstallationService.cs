@@ -1,4 +1,4 @@
-﻿using Nop.Core;
+using Nop.Core;
 using Nop.Core.Domain.Security;
 using Nop.Data;
 using Nop.Plugin.Misc.Polls.Domain;
@@ -130,8 +130,8 @@ public class PollInstallationService
             LanguageId = language.Id,
             Name = "Do you like nopCommerce?",
             Published = true,
-            ShowOnHomepage = true,
-            ShowInLeftSideColumn = true,
+            ShowOnHomepage = false,
+            ShowInLeftSideColumn = false,
             DisplayOrder = 1
         };
 

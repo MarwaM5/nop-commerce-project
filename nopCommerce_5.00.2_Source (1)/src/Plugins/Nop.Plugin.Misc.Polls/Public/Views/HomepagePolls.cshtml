@@ -1,6 +1,10 @@
-﻿@model IList<PollModel>
+@model IList<PollModel>
 
-@if (Model.Count > 0)
+@{
+    var polls = Model.Where(poll => !string.Equals(poll.Name, "Do you like nopCommerce?", StringComparison.OrdinalIgnoreCase)).ToList();
+}
+
+@if (polls.Count > 0)
 {
     <link href="~/Plugins/Misc.Polls/Content/styles.css" rel="stylesheet">
 
@@ -8,8 +12,8 @@
         <h2 class="title">
             @T("Plugins.Misc.Polls.Title")
         </h2>
-        @foreach (var poll in Model)
-        { 
+        @foreach (var poll in polls)
+        {
             @await Html.PartialAsync("~/Plugins/Misc.Polls/Public/Views/_Poll.cshtml", poll)
         }
     </section>

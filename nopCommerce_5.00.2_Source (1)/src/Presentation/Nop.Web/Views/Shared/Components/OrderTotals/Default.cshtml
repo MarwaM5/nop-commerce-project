@@ -1,5 +1,8 @@
 @model OrderTotalsModel
-@{ var shippingIsEstimate = ViewData["ShippingIsEstimate"] is true; }
+@{
+    var shippingIsEstimate = ViewData["ShippingIsEstimate"] is true;
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+}
 <div class="total-info">
     <table class="cart-total">
         <tbody>
@@ -26,7 +29,7 @@
             {
                 <tr class="shipping-cost">
                     <td class="cart-total-left">
-                        <label>@(shippingIsEstimate ? "Estimated shipping" : T("ShoppingCart.Totals.Shipping").Text):</label>
+                        <label>@(shippingIsEstimate ? (isArabic ? "تكلفة الشحن التقديرية" : "Estimated shipping") : T("ShoppingCart.Totals.Shipping").Text):</label>
                         @if (Model.RequiresShipping && !string.IsNullOrEmpty(Model.SelectedShippingMethod))
                         {
                             <span class="selected-shipping-method">@T("ShoppingCart.Totals.Shipping.Method", Model.SelectedShippingMethod)</span>
@@ -132,7 +135,7 @@
             }
             @if (shippingIsEstimate)
             {
-                <tr class="shipping-estimate-note"><td colspan="2">The total updates after you confirm delivery or pickup.</td></tr>
+                <tr class="shipping-estimate-note"><td colspan="2">@(isArabic ? "يتحدّث الإجمالي بعد تأكيد التوصيل أو الاستلام." : "The total updates after you confirm delivery or pickup.")</td></tr>
             }
             <tr class="order-total">
                 <td class="cart-total-left">

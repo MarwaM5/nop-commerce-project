@@ -1,3 +1,7 @@
+@{
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Copy(string arabic, string english) => isArabic ? arabic : english;
+}
 @* 4.90 and 5.00: each footer menu (Content management → Menus, type Footer) becomes a link column. *@
 @model List<MenuModel>
 @using Nop.Web.Models.Menus
@@ -5,25 +9,25 @@
     string Tx(string key, string fallback) { var text = T(key).Text; return string.Equals(text, key, StringComparison.OrdinalIgnoreCase) ? fallback : text; } // a missing key comes back as the key, lower-cased
 }
 
-<nav class="t-footer__cols" aria-label="@Tx("Plugins.Themes.Terrace.Store.FooterMenu", "Footer menu")">
+<nav class="t-footer__cols" aria-label="@Tx("Plugins.Themes.Terrace.Store.FooterMenu", Copy("روابط الفوتر", "Footer menu"))">
     @foreach (var menu in Model)
     {
         if (string.Equals(menu.Name, "Customer service", StringComparison.OrdinalIgnoreCase) ||
             menu.Items.Any(item => string.Equals(item.Url, Url.Content("~/recentlyviewedproducts"), StringComparison.OrdinalIgnoreCase)))
         {
             <div class="t-footer__col @menu.CssClass">
-                <h2 class="t-footer__title" id="t-footer-collections">Collections</h2>
+                <h2 class="t-footer__title" id="t-footer-collections">@Copy("الأقسام", "Collections")</h2>
                 <ul aria-labelledby="t-footer-collections">
-                    <li><a href="@Url.Content("~/space-books")">Space Books</a></li>
-                    <li><a href="@Url.Content("~/stargazing-photography")">Stargazing &amp; Photography</a></li>
-                    <li><a href="@Url.Content("~/space-toys-model-kits")">Space Toys &amp; Model Kits</a></li>
-                    <li><a href="@Url.Content("~/space-d%C3%A9cor-gifts")">Space Décor &amp; Gifts</a></li>
+                    <li><a href="@Url.Content("~/space-books")">@Copy("كتب الفضاء", "Space Books")</a></li>
+                    <li><a href="@Url.Content("~/stargazing-photography")">@Copy("رصد النجوم والتصوير", "Stargazing & Photography")</a></li>
+                    <li><a href="@Url.Content("~/space-toys-model-kits")">@Copy("ألعاب الفضاء ومجموعات التركيب", "Space Toys & Model Kits")</a></li>
+                    <li><a href="@Url.Content("~/space-d%C3%A9cor-gifts")">@Copy("ديكور الفضاء والهدايا", "Space Décor & Gifts")</a></li>
                 </ul>
             </div>
             continue;
         }
         <div class="t-footer__col @menu.CssClass">
-            <h2 class="t-footer__title" id="t-footer-menu-@menu.Id">@menu.Name</h2>
+            <h2 class="t-footer__title" id="t-footer-menu-@menu.Id">@(menu.Name switch { "Information" => Copy("معلومات", menu.Name), "My account" => Copy("حسابي", menu.Name), _ => menu.Name })</h2>
             <ul aria-labelledby="t-footer-menu-@menu.Id">
                 @foreach (var item in menu.Items.Where(item => !string.Equals(item.Url, Url.RouteUrl(NopRouteNames.General.SITEMAP), StringComparison.OrdinalIgnoreCase)))
                 {
@@ -40,7 +44,7 @@
                 }
                 @if (string.Equals(menu.Name, "Information", StringComparison.OrdinalIgnoreCase))
                 {
-                    <li><a href="@(Url.RouteUrl(NopRouteNames.General.HOMEPAGE))#stardrop-faq">FAQs</a></li>
+                    <li><a href="@(Url.RouteUrl(NopRouteNames.General.HOMEPAGE))#stardrop-faq">@Copy("الأسئلة الشائعة", "FAQs")</a></li>
                 }
             </ul>
         </div>

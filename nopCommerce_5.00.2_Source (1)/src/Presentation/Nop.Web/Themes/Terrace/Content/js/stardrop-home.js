@@ -14,7 +14,7 @@
             preview.querySelector('p').textContent = world.dataset.worldCopy;
             const link = preview.querySelector('a');
             link.href = world.href;
-            link.textContent = 'Explore ' + world.dataset.worldTitle + ' ↗';
+            link.textContent = sky.dataset.explore.replace('{0}', () => world.dataset.worldTitle) + ' ' + (getComputedStyle(sky).direction === 'rtl' ? '↖' : '↗');
             preview.hidden = false;
         });
     }

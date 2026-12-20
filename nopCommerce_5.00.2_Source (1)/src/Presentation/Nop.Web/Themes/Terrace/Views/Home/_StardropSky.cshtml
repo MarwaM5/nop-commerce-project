@@ -1,20 +1,24 @@
 @{
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Copy(string arabic, string english) => isArabic ? arabic : english;
+}
+@{
     var worlds = new[]
     {
-        (Title: "Cosmic Stories", Category: "Space Books", Url: "/space-books", Copy: "Picture books for small explorers and night-sky guides for curious readers.", Tone: "rose"),
-        (Title: "Star Seekers", Category: "Stargazing & Photography", Url: "/stargazing-photography", Copy: "Find your first telescope or bring a little more of the night sky into focus.", Tone: "violet"),
-        (Title: "Little Explorers", Category: "Space Toys & Model Kits", Url: "/space-toys-model-kits", Copy: "Piece together a spacecraft or build a solar system of your own.", Tone: "gold"),
-        (Title: "Cosmic Treasures", Category: "Space Décor & Gifts", Url: "/space-d%C3%A9cor-gifts", Copy: "Find moon lamps, starry décor, and little gifts for space lovers.", Tone: "pink")
+        (Title: Copy("حكايات كونية", "Cosmic Stories"), Category: Copy("كتب الفضاء", "Space Books"), Url: "/space-books", Copy: Copy("كتب مصوّرة للمستكشفين الصغار وأدلّة للسماء للقرّاء الفضوليين.", "Picture books for small explorers and night-sky guides for curious readers."), Tone: "rose"),
+        (Title: Copy("باحثو النجوم", "Star Seekers"), Category: Copy("رصد النجوم والتصوير", "Stargazing & Photography"), Url: "/stargazing-photography", Copy: Copy("اعثر على أول تلسكوب لك أو شاهد تفاصيل أكثر في سماء الليل.", "Find your first telescope or bring a little more of the night sky into focus."), Tone: "violet"),
+        (Title: Copy("المستكشفون الصغار", "Little Explorers"), Category: Copy("ألعاب الفضاء ومجموعات التركيب", "Space Toys & Model Kits"), Url: "/space-toys-model-kits", Copy: Copy("ركّب مركبة فضائية أو ابنِ نموذجًا لنظامك الشمسي.", "Piece together a spacecraft or build a solar system of your own."), Tone: "gold"),
+        (Title: Copy("كنوز كونية", "Cosmic Treasures"), Category: Copy("ديكور الفضاء والهدايا", "Space Décor & Gifts"), Url: "/space-d%C3%A9cor-gifts", Copy: Copy("اكتشف مصابيح القمر وديكورات النجوم وهدايا لمحبي الفضاء.", "Find moon lamps, starry décor, and little gifts for space lovers."), Tone: "pink")
     };
 }
-<div class="stardrop-sky" dir="ltr" data-stardrop-sky>
+<div class="stardrop-sky" data-stardrop-sky data-explore="@Copy("استكشف {0}", "Explore {0}")">
     <canvas class="sd-stars" aria-hidden="true"></canvas>
     <section class="sd-hero">
         <div class="sd-wrap sd-hero-inner">
             <div class="sd-intro">
-                <h1>Follow the stars. <em>Find your wonder.</em></h1>
-                <p>From bedtime stories to your first telescope, find a little magic in the night sky.</p>
-                <a class="sd-action" href="#stardrop-worlds">Explore the shop <span aria-hidden="true">↗</span></a>
+                <h1>@Copy("اتبع النجوم.", "Follow the stars.") <em>@Copy("واكتشف ما يدهشك.", "Find your wonder.")</em></h1>
+                <p>@Copy("من قصص ما قبل النوم إلى أول تلسكوب لك، اكتشف روعة السماء ليلاً.", "From bedtime stories to your first telescope, find a little magic in the night sky.")</p>
+                <a class="sd-action" href="#stardrop-worlds">@Copy("استكشف المتجر", "Explore the shop") <span aria-hidden="true">↗</span></a>
             </div>
             <div class="sd-stage" aria-hidden="true">
                 <div class="sd-rig">
@@ -29,8 +33,8 @@
     <section class="sd-worlds sd-wrap" id="stardrop-worlds" aria-labelledby="stardrop-world-title">
         <div class="sd-world-title">
             <span aria-hidden="true">✧</span>
-            <h2 id="stardrop-world-title">Choose your universe</h2>
-            <p>Pick a planet to discover what’s inside.</p>
+            <h2 id="stardrop-world-title">@Copy("اختر عالمك", "Choose your universe")</h2>
+            <p>@Copy("اختر كوكبًا لتكتشف ما بداخله.", "Pick a planet to discover what’s inside.")</p>
         </div>
         <div class="sd-world-grid">
             @foreach (var world in worlds)

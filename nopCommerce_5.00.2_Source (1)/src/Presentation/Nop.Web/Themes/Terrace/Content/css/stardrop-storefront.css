@@ -1151,3 +1151,15 @@ body:has(.sd-shopping-cart) .estimate-shipping-popup {
 @media (prefers-reduced-motion: reduce) {
     .sd-order-success__actions a { transition: none; }
 }
+/* Arabic text follows the same logical layout as the storefront navigation. */
+:root[lang="ar"] {
+    --font-sans: Tahoma, Arial, sans-serif;
+    --font-display: Tahoma, Arial, sans-serif;
+}
+:root[lang="ar"] :is(.sd-intro h1, .sd-world-title h2, .sd-world-preview h3, .sd-order-success__hero h1, .t-pdp .t-pdp__title) {
+    letter-spacing: normal;
+    line-height: 1.25;
+}
+[dir="rtl"] :is(.t-summary__price, .value-summary, .sd-rewards__value, .product-subtotal) {
+    unicode-bidi: isolate;
+}

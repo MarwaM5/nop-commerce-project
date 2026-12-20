@@ -1,5 +1,9 @@
 @model FooterModel
 @{
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Copy(string arabic, string english) => isArabic ? arabic : english;
+}
+@{
     ViewData["TerraceShippingUrl"] = await NopUrl.RouteTopicUrlAsync("shippinginfo");
 }
 <link rel="stylesheet" href="~/Themes/Terrace/Content/css/stardrop-storefront.css" asp-append-version="true" />
@@ -8,7 +12,7 @@
     <div class="t-container t-footer__top">
         <div class="t-footer__brand sd-footer__brand">
             @await Component.InvokeAsync(typeof(LogoViewComponent))
-            <p class="sd-footer__tagline">For everyone who looks up.</p>
+            <p class="sd-footer__tagline">@Copy("لكل من يرفع نظره إلى السماء.", "For everyone who looks up.")</p>
 
         </div>
         @await Component.InvokeAsync(typeof(FooterMenuViewComponent))

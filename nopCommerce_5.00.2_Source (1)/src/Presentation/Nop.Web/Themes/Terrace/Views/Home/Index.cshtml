@@ -1,3 +1,7 @@
+@{
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Copy(string arabic, string english) => isArabic ? arabic : english;
+}
 @inject Nop.Services.Localization.ILocalizationService localizationService
 @{
     Layout = "_ColumnsOne";
@@ -30,14 +34,14 @@
             @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
             <section id="stardrop-gift-card" class="sd-home-gift">
                 <div>
-                    <h2>Give them a little universe.</h2>
-                    <p>Let them choose their own space books, stargazing gear, or cosmic keepsakes.</p>
-                    <a href="@Url.Content("~/stardrop-digital-gift-card")">Shop the digital gift card <span aria-hidden="true">↗</span></a>
+                    <h2>@Copy("أهدهم عالمًا صغيرًا.", "Give them a little universe.")</h2>
+                    <p>@Copy("خلّيهم يختاروا كتب الفضاء أو أدوات رصد النجوم أو تذكارًا من عالم الفضاء.", "Let them choose their own space books, stargazing gear, or cosmic keepsakes.")</p>
+                    <a href="@Url.Content("~/stardrop-digital-gift-card")">@Copy("تسوّق بطاقة الهدية الرقمية", "Shop the digital gift card") <span aria-hidden="true">↗</span></a>
                 </div>
                 <div class="sd-home-gift__card" aria-hidden="true">
                     <span>✦</span>
                     <strong>stardrop.</strong>
-                    <small>Gift Card</small>
+                    <small>@Copy("بطاقة هدية", "Gift Card")</small>
                 </div>
             </section>
             @await Html.PartialAsync("_StardropFaq")

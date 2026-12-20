@@ -1,4 +1,8 @@
-﻿@model PollModel
+@model PollModel
+@{
+    if (string.Equals(Model.Name, "Do you like nopCommerce?", StringComparison.OrdinalIgnoreCase))
+        return;
+}
 
 <link href="~/Plugins/Misc.Polls/Content/styles.css" rel="stylesheet">
 

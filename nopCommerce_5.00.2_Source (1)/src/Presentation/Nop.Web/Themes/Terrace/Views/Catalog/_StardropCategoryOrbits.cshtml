@@ -5,6 +5,7 @@
 @inject Nop.Services.Media.IPictureService pictureService
 @inject Nop.Services.Seo.IUrlRecordService urlRecordService
 @{
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
     var current = await categoryService.GetCategoryByIdAsync(Model.Id);
     if (current == null)
         return;
@@ -26,7 +27,7 @@
         <li>
             <a class="sd-category-orbit sd-category-orbit--all" href="@groupUrl" aria-current="@(group.Id == Model.Id ? "page" : null)">
                 <span class="sd-category-orbit__planet" aria-hidden="true">✦</span>
-                <span>All @groupName</span>
+                <span>@(isArabic ? $"كل منتجات {groupName}" : $"All {groupName}")</span>
             </a>
         </li>
         @foreach (var category in categories)

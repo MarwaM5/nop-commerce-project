@@ -1,11 +1,11 @@
-.lumi { --lumi-ink: #261733; --lumi-pink: #f5a9d0; --lumi-canvas: #faf3fb; position: fixed; inset: auto 1.25rem 1.25rem auto; z-index: 1050; color: var(--lumi-ink); font-family: inherit; }
+.lumi { --lumi-ink: #261733; --lumi-pink: #f5a9d0; --lumi-canvas: #faf3fb; position: fixed; inset-block-end: 1.25rem; inset-inline-end: 1.25rem; z-index: 1050; color: var(--lumi-ink); font-family: inherit; }
 .lumi button, .lumi input { font: inherit; }
 .lumi button:not(:disabled) { cursor: pointer; }
 .lumi button:focus-visible, .lumi a:focus-visible, .lumi input:focus-visible { outline: 2px solid #9b4079; outline-offset: 2px; }
-.lumi-launch { display: flex; align-items: center; gap: .6rem; background: var(--lumi-ink); color: white; border: 1px solid var(--lumi-pink); border-radius: 99px; padding: .25rem .9rem .25rem .25rem; box-shadow: 0 8px 28px #26173344; margin-inline-start: auto; }
+.lumi-launch { display: flex; align-items: center; gap: .6rem; background: var(--lumi-ink); color: white; border: 1px solid var(--lumi-pink); border-radius: 99px; padding-block: .25rem; padding-inline: .25rem .9rem; box-shadow: 0 8px 28px #26173344; margin-inline-start: auto; }
 .lumi img { object-fit: cover; }
 .lumi-launch img, .lumi-panel header img { border-radius: 50%; }
-.lumi-panel { position: absolute; inset: auto 0 calc(100% + .6rem) auto; width: min(26rem, calc(100vw - 2.5rem)); height: min(37rem, calc(100dvh - 6rem)); background: var(--lumi-canvas); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid #e3c5df; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 14px 55px #26173350; }
+.lumi-panel { position: absolute; inset-block-end: calc(100% + .6rem); inset-inline-end: 0; width: min(26rem, calc(100vw - 2.5rem)); height: min(37rem, calc(100dvh - 6rem)); background: var(--lumi-canvas); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid #e3c5df; border-radius: 1.25rem; overflow: hidden; box-shadow: 0 14px 55px #26173350; }
 .lumi-panel[hidden] { display: none; }
 .lumi-panel header { background: linear-gradient(105deg, #261733, #4a2850); color: white; display: flex; align-items: center; gap: .65rem; padding: .85rem 1rem; }
 .lumi-panel header h2, .lumi-panel header p { color: inherit; margin: 0; }
@@ -14,7 +14,7 @@
 .lumi-close { margin-inline-start: auto; background: transparent; border: 0; color: white; padding: .35rem .55rem; font-size: 1.3rem !important; }
 .lumi-messages { position: relative; overflow: auto; padding: 1rem; line-height: 1.45; overscroll-behavior: contain; }
 .lumi-messages p { margin: 0 0 .65rem; white-space: pre-line; }
-.lumi-user { background: #ecd8f1; margin-inline-start: auto !important; width: fit-content; max-width: 90%; border-radius: .9rem .9rem 0 .9rem; padding: .55rem .75rem; overflow-wrap: anywhere; }
+.lumi-user { background: #ecd8f1; margin-inline-start: auto !important; width: fit-content; max-width: 90%; border-radius: .9rem; border-end-end-radius: 0; padding: .55rem .75rem; overflow-wrap: anywhere; }
 .lumi-reply { margin-bottom: 1rem; }
 .lumi-prompts, .lumi-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .6rem; }
 .lumi-actions p { flex-basis: 100%; }
@@ -29,5 +29,5 @@
 .lumi-form input { background: white; color: var(--lumi-ink); border: 1px solid #cba8ca; border-radius: .7rem; padding: .55rem; flex: 1; min-width: 0; }
 .lumi-form button { background: var(--lumi-ink); color: white; border: 0; border-radius: .7rem; padding: .55rem .8rem; }
 .lumi button:disabled { opacity: .6; }
-@media (max-width: 480px) { .lumi { inset: auto .65rem .65rem auto; } .lumi-panel { width: calc(100vw - 1.3rem); } }
+@media (max-width: 480px) { .lumi { inset-block-end: .65rem; inset-inline-end: .65rem; } .lumi-panel { width: calc(100vw - 1.3rem); } }
 

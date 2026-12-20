@@ -1,5 +1,7 @@
 @using Nop.Core.Http
 @{
+    var isArabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string Copy(string arabic, string english) => isArabic ? arabic : english;
     const string assets = "~/Themes/Terrace/Content";
     NopHtml.AppendCssFileParts($"{assets}/css/lumi.css");
     NopHtml.AppendScriptParts(ResourceLocation.Footer, $"{assets}/js/lumi.js");
@@ -7,24 +9,24 @@
 <div class="lumi" data-lumi data-chat="@Url.Content("~/lumi/chat")" data-cart="@Url.RouteUrl(NopRouteNames.General.CART)" data-wishlist="@Url.RouteUrl(NopRouteNames.General.WISHLIST)">
     <button type="button" class="lumi-launch" aria-controls="lumi-panel" aria-expanded="false">
         <img src="@Url.Content($"{assets}/images/lumi.png")" alt="" width="48" height="48" />
-        <span>Ask Lumi</span>
+        <span>@Copy("اسأل لومي", "Ask Lumi")</span>
     </button>
     <section id="lumi-panel" class="lumi-panel" aria-labelledby="lumi-title" hidden>
         <header>
             <img src="@Url.Content($"{assets}/images/lumi.png")" alt="" width="44" height="44" />
-            <div><h2 id="lumi-title">Lumi</h2><p>Stardrop’s shopping assistant</p></div>
-            <button class="lumi-close" type="button" aria-label="Close Lumi">×</button>
+            <div><h2 id="lumi-title">Lumi</h2><p>@Copy("مساعدة التسوّق في ستاردروب", "Stardrop’s shopping assistant")</p></div>
+            <button class="lumi-close" type="button" aria-label="@Copy("إغلاق لومي", "Close Lumi")">×</button>
         </header>
         <div class="lumi-messages" role="log" aria-live="polite">
-            <p dir="auto">Looking for a space gift or checking on an order? I can help ✦</p>
+            <p dir="auto">@Copy("عم تدور على هدية أو بدك تتابع طلبك؟ بقدر أساعدك ✦", "Looking for a space gift or checking on an order? I can help ✦")</p>
             <div class="lumi-prompts">
-                <button type="button" data-prompt="Recommend four space books under 25 JOD for a child who loves reading.">Find a gift</button>
-                <button type="button" data-prompt="Where’s my latest order?">Track my order</button>
+                <button type="button" data-prompt="@Copy("اقترحي أربعة كتب عن الفضاء بأقل من 25 دينارًا لطفل يحب القراءة.", "Recommend four space books under 25 JOD for a child who loves reading.")">@Copy("اعثر على هدية", "Find a gift")</button>
+                <button type="button" data-prompt="@Copy("وين آخر طلب إلي؟", "Where’s my latest order?")">@Copy("تابع طلبي", "Track my order")</button>
             </div>
         </div>
         <form class="lumi-form">
-            <input name="message" aria-label="Message Lumi" placeholder="Ask Lumi…" maxlength="500" required dir="auto" />
-            <button type="submit">Send</button>
+            <input name="message" aria-label="@Copy("أرسل رسالة للومي", "Message Lumi")" placeholder="@Copy("اسأل لومي…", "Ask Lumi…")" maxlength="500" required dir="auto" />
+            <button type="submit">@Copy("إرسال", "Send")</button>
         </form>
     </section>
 </div>

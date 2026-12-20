@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Nop.Core;
 using Nop.Core.Domain.Catalog;
 using Nop.Core.Domain.Directory;
@@ -59,6 +59,17 @@ public partial class PriceFormatter : IPriceFormatter
         bool showCurrency, Currency targetCurrency)
     {
         ArgumentNullException.ThrowIfNull(targetCurrency);
+
+        if (string.IsNullOrEmpty(targetCurrency.CustomFormatting) &&
+            string.Equals(targetCurrency.CurrencyCode, "JOD", StringComparison.OrdinalIgnoreCase))
+        {
+            var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+            var locale = CultureInfo.GetCultureInfo(isArabic ? "ar-JO" : "en-JO");
+            if (!showCurrency)
+                return amount.ToString("N3", locale);
+
+            return isArabic ? amount.ToString("C", locale) : $"{amount.ToString("N3", locale)} JOD";
+        }
 
         string result;
         if (!string.IsNullOrEmpty(targetCurrency.CustomFormatting))
